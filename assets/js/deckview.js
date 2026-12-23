@@ -1,4 +1,5 @@
 import { generateModal } from "./modal.js";
+import { fitCardText } from "./fit-card-text.js";
 
 const openModal = generateModal({
   modalEl: document.querySelector("#confirm-modal"),
@@ -53,6 +54,7 @@ export function renderDeckView(deck) {
       cloneEl.style.backgroundColor = isFlipped
         ? "#ffffff"
         : deck.color || "#64d583";
+      fitCardText(cardTitleEl);
     });
 
     deleteBtn.addEventListener("click", () => {
@@ -64,6 +66,7 @@ export function renderDeckView(deck) {
       cloneEl,
       newCardBtn ? newCardBtn.closest("li") : null,
     );
+    fitCardText(cardTitleEl);
   });
 
   practiceBtn.onclick = () => {

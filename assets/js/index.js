@@ -125,9 +125,9 @@ function router() {
     const deck = getDeckByID(deckId);
 
     if (deck) {
-      renderCarouselView(deck);
       showView("carousel", "grid");
       mainEl.classList.add("page__main-content_location_carousel");
+      renderCarouselView(deck);
     } else {
       renderNotFoundView();
     }

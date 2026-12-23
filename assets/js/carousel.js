@@ -1,4 +1,5 @@
 import { removeColorClasses, hexToString } from "./colors.js";
+import { fitCardText } from "./fit-card-text.js";
 
 /**
  * Initializes and renders the carousel view for a given deck.
@@ -90,6 +91,8 @@ function renderCarouselView(deck) {
       cardTextEl.textContent = currentCard.answer;
       carouselCardEl.classList.add("carousel__card_color_white");
     }
+
+    fitCardText(cardTextEl);
   }
 
   leftBtn.replaceWith(freshLeftBtn);
@@ -111,10 +114,10 @@ function renderCarouselView(deck) {
     }
   });
 
-  flipBtn.addEventListener("click", () => {
+  flipBtn.onclick = () => {
     showingQuestion = !showingQuestion;
     updateDisplay();
-  });
+  };
 
   updateDisplay();
 }

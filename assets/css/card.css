@@ -26,11 +26,21 @@
   margin: 0;
 }
 
+#deck-view .card__title {
+  min-height: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
 .card__row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-top: auto;
+}
+
+#deck-view .card__row {
+  flex-shrink: 0;
 }
 
 .card__count {
