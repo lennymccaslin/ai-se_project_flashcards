@@ -2,6 +2,7 @@
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deckview.js";
 import * as newDeckView from "./new-deck-view.js";
+import { setTargetDeck } from "./new-card-view.js";
 import { deleteDeck, getDecks } from "./api.js";
 import { fetchedDecks, getDeckByID } from "./decks.js";
 
@@ -11,6 +12,7 @@ const deckViewSection = document.querySelector("#deck-view");
 const notFoundSection = document.querySelector("#not-found");
 const carouselSection = document.querySelector("#carousel");
 const newDeckSection = document.querySelector("#new-deck-view");
+const newCardSection = document.querySelector("#new-card-view");
 const mainEl = document.querySelector(".page__main-content");
 
 const sections = {
@@ -20,6 +22,7 @@ const sections = {
   notFound: notFoundSection,
   carousel: carouselSection,
   newDeckView: newDeckSection,
+  newCardView: newCardSection,
 };
 
 /**
@@ -117,6 +120,17 @@ function router() {
     if (deck) {
       renderDeckView(deck);
       newDeckSection.style.display = "none";
+      newCardSection.style.display = "none";
+    } else {
+      renderNotFoundView();
+    }
+  } else if (hash.startsWith("new-card-view/")) {
+    const deckId = hash.replace("new-card-view/", "");
+
+    if (getDeckByID(deckId)) {
+      setTargetDeck(deckId);
+      showView("newCardView", "flex");
+      mainEl.classList.add("page__main-content_location_new-deck-view");
     } else {
       renderNotFoundView();
     }
@@ -158,3 +172,6 @@ window.addEventListener("DOMContentLoaded", () => {
     });
 });
 window.addEventListener("hashchange", router);
+document.addEventListener("deck-created", (evt) => {
+  renderDeckEl(evt.detail, handleDeleteDeck);
+});

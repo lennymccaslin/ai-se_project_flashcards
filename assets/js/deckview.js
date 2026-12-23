@@ -72,4 +72,9 @@ export function renderDeckView(deck) {
   practiceBtn.onclick = () => {
     window.location.hash = `#carousel/${deck._id}`;
   };
+
+  const addCardBtn = cardListEl.querySelector(".gallery__new-flashcard-btn");
+  addCardBtn.onclick = () => {
+    window.location.hash = `#new-card-view/${deck._id}`;
+  };
 }

@@ -53,4 +53,26 @@ function addDeck({ name, cards, color }) {
   }).then(processResponse);
 }
 
-export { getDecks, deleteDeck, addDeck };
+/**
+ * Replaces a deck's cards via the API (the API has no per-card endpoint), then returns the saved deck.
+ *
+ * @param {{ _id: string, name: string, color: string }} deck - The deck to update.
+ * @param {{ question: string, answer: string }[]} cards - The full list of cards for the deck.
+ * @returns {Promise<object>} A promise that resolves to the updated deck object.
+ */
+function updateDeckCards({ _id, name, color }, cards) {
+  return fetch(`${baseUrl}/decks/${_id}`, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify({
+      name,
+      color,
+      cards: cards.map(({ question, answer }) => ({ question, answer })),
+    }),
+  })
+    .then(processResponse)
+    .then(() => fetch(`${baseUrl}/decks/${_id}`, { headers }))
+    .then(processResponse);
+}
+
+export { getDecks, deleteDeck, addDeck, updateDeckCards };

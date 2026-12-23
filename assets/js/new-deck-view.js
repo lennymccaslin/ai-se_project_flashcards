@@ -123,6 +123,7 @@ function createNewDeck(evt) {
   })
     .then((newDeck) => {
       fetchedDecks.push(newDeck);
+      document.dispatchEvent(new CustomEvent("deck-created", { detail: newDeck }));
       window.location.hash = "deck-view/" + newDeck._id;
     })
     .catch(showError);
